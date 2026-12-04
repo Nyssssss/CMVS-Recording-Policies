@@ -1,4 +1,4 @@
-﻿[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
 
 $global:PSDefaultParameterValues = @{}
 foreach ($__n in @(
