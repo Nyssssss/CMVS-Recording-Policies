@@ -1,4 +1,4 @@
-﻿try { [Console]::Clear() } catch {}
+try { [Console]::Clear() } catch {}
 
 if ([System.Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
     $hostExe = (Get-Process -Id $PID).Path
