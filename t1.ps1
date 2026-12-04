@@ -1493,7 +1493,7 @@ try {
     $logFile = Join-Path $env:TEMP 'loc_tier1_security_events.log'
     if (-not (Test-Path $logFile)) { New-Item -Path $logFile -ItemType File -Force | Out-Null }
     Write-Host "WARNING: Logging to $logFile" -ForegroundColor Yellow
-    Write-MonitorAlert -Message "LOC Tier 1 v$($script:LocTier1Version) monitor started" -LogFile $logFile
+    Write-MonitorAlert -Message "CMVS Tier 1 v$($script:LocTier1Version) monitor started" -LogFile $logFile
 }
 
 Register-WmiEvent -Class Win32_VolumeChangeEvent -SourceIdentifier USBChange | Out-Null
