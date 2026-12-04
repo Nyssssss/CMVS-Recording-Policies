@@ -1,4 +1,4 @@
-﻿Clear-Host
+﻿try { [Console]::Clear() } catch {}
 
 if ([System.Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
     $hostExe = (Get-Process -Id $PID).Path
@@ -135,7 +135,7 @@ function Wait-NextStep {
         [string]$Label
     )
     Read-Host $Prompt | Out-Null
-    Clear-Host
+    try { [Console]::Clear() } catch {}
     Write-Host $Label -ForegroundColor Cyan
 }
 
