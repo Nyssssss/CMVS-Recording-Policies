@@ -4,15 +4,18 @@ if ([System.Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
     $hostExe = (Get-Process -Id $PID).Path
     if ($PSCommandPath) {
         $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "`"$PSCommandPath`"")
-        Start-Process -FilePath $hostExe -ArgumentList $argList -Wait | Out-Null
+        Start-Process -FilePath $hostExe -ArgumentList $argList -Wait -NoNewWindow | Out-Null
         exit
     }
-    $tempScript = Join-Path $env:TEMP 'Loc_Tier_2.ps1'
+
+    # When launched through irm | iex, download this CMVS script and
+    # relaunch it in STA mode while reusing the current console window.
+    $tempScript = Join-Path $env:TEMP 'CMVS_Tier_2.ps1'
     try {
-        Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/LOCJDUPDATER/LOCT2UPDATER/main/Loc_Tier_2.ps1' -OutFile $tempScript -UseBasicParsing
-        Start-Process -FilePath $hostExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "`"$tempScript`"") -Wait | Out-Null
+        Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/Nyssssss/CMVS-Recording-Policies/main/t2.ps1' -OutFile $tempScript -UseBasicParsing
+        Start-Process -FilePath $hostExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', "`"$tempScript`"") -Wait -NoNewWindow | Out-Null
     } catch {
-        Write-Warning "WinForms steps need STA mode. Use: powershell -STA -ExecutionPolicy Bypass -File `"<script.ps1>`""
+        Write-Warning "CMVS Tier 2 could not restart in STA mode. Run it from Windows PowerShell with STA enabled."
     }
     exit
 }
