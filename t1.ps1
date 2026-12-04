@@ -1,4 +1,4 @@
-[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $global:PSDefaultParameterValues = @{}
 foreach ($__n in @(
@@ -104,16 +104,17 @@ Write-Host "CMVS Tier 1 v$($script:LocTier1Version)" -ForegroundColor White
 Write-Host "Discord.gg/cmvs | Complete with 100% success rate" -ForegroundColor White
 Write-Host ""
 if (-not (Test-Admin)) {
-    Write-Host "WARNING: Run as Administrator for full results." -ForegroundColor Magenta
+    Write-Host "WARNING: Run as Administrator for full results." -ForegroundColor Yellow
 }
 
 function Write-Section {
     param($Title, $Lines)
     Write-Host "--- $Title ---" -ForegroundColor Cyan
     foreach ($line in $Lines) {
-        if ($line -like "SUCCESS*") { Write-Host $line -ForegroundColor Cyan }
-        elseif ($line -like "FAILURE*") { Write-Host $line -ForegroundColor Magenta }
-        elseif ($line -like "WARNING*") { Write-Host $line -ForegroundColor Magenta }
+        if ($line -like "SUCCESS*") { Write-Host "  $line" -ForegroundColor Green }
+        elseif ($line -like "FAILURE*") { Write-Host "  $line" -ForegroundColor Red }
+        elseif ($line -like "WARNING*") { Write-Host "  $line" -ForegroundColor Yellow }
+        else { Write-Host "  $line" -ForegroundColor Gray }
     }
     Write-Host ""
 }
@@ -211,7 +212,7 @@ function Start-LocExternalTool {
     }
 
     if (-not $exe) {
-        Write-Host "WARNING: $Name unavailable (download or extract failed)." -ForegroundColor Magenta
+        Write-Host "WARNING: $Name unavailable (download or extract failed)." -ForegroundColor Red
         return $false
     }
 
@@ -230,7 +231,7 @@ function Start-LocExternalTool {
         if ($Wait) { $proc.WaitForExit() }
         return $true
     } catch {
-        Write-Host "WARNING: $Name failed to start: $($_.Exception.Message)" -ForegroundColor Magenta
+        Write-Host "WARNING: $Name failed to start: $($_.Exception.Message)" -ForegroundColor Red
         return $false
     }
 }
@@ -1454,7 +1455,7 @@ if ($totalChecks -ne 0) { $successRate = [math]::Round(($passedChecks / $totalCh
 Write-Host "Overall Success Rate: $successRate%" -ForegroundColor Cyan
 Write-Host ""
 
-Write-Host "Press Enter to continue..." -ForegroundColor Magenta
+Write-Host "Press Enter to continue..." -ForegroundColor Cyan
 Read-Host "Press Enter to continue" | Out-Null
 
 Clear-Host
@@ -1475,13 +1476,13 @@ if (Start-LocExternalTool -Name 'Process Explorer' `
     Write-Host "Process Explorer closed." -ForegroundColor Cyan
 }
 
-Write-Host "Press Enter to continue..." -ForegroundColor Magenta
+Write-Host "Press Enter to continue..." -ForegroundColor Cyan
 Read-Host "Press Enter to continue" | Out-Null
 
 Clear-Host
 Write-Host "[ Step 3 of 3 - Live Monitor ]" -ForegroundColor Cyan
 Write-Host ""
-Write-Host "Keep this window open during the match. Must show again after match." -ForegroundColor Magenta
+Write-Host "Keep this window open during the match. Must show again after match." -ForegroundColor Yellow
 Write-Host ""
 
 $logFile = Join-Path $env:ProgramData 'loc_tier1_security_events.log'
@@ -1491,7 +1492,7 @@ try {
 } catch {
     $logFile = Join-Path $env:TEMP 'loc_tier1_security_events.log'
     if (-not (Test-Path $logFile)) { New-Item -Path $logFile -ItemType File -Force | Out-Null }
-    Write-Host "WARNING: Logging to $logFile" -ForegroundColor Magenta
+    Write-Host "WARNING: Logging to $logFile" -ForegroundColor Yellow
     Write-MonitorAlert -Message "LOC Tier 1 v$($script:LocTier1Version) monitor started" -LogFile $logFile
 }
 
