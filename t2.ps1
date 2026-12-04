@@ -1698,7 +1698,7 @@ Write-Host ""
 $logFile = Join-Path $env:ProgramData 'loc_tier2_security_events.log'
 try {
     if (-not (Test-Path $logFile)) { New-Item -Path $logFile -ItemType File -Force | Out-Null }
-    Write-MonitorAlert -Message "LOC Tier 2 v$($script:LocTier2Version) monitor started" -LogFile $logFile
+    Write-MonitorAlert -Message "CMVS Tier 2 v$($script:LocTier2Version) monitor started" -LogFile $logFile
 } catch {
     $logFile = Join-Path $env:TEMP 'loc_tier2_security_events.log'
     if (-not (Test-Path $logFile)) { New-Item -Path $logFile -ItemType File -Force | Out-Null }
